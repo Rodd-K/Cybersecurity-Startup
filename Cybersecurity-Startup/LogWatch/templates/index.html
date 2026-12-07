@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogWatch | Security Monitoring</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="brand-mark">L</span><strong>LogWatch</strong><span class="muted">/ Security monitoring</span></div>
+    <span class="status"><i></i> Local monitoring demo</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">SECURITY OPERATIONS</p><h1>Login activity</h1>
+      <p class="muted">Monitor simulated authentication events and identify repeated failures.</p></div>
+      <button class="secondary" onclick="refreshData()">Refresh data</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Total attempts</span><strong id="total">0</strong></article>
+      <article class="stat"><span>Failed logins</span><strong id="failed">0</strong></article>
+      <article class="stat"><span>Successful logins</span><strong id="success">0</strong></article>
+      <article class="stat"><span>Alerts generated</span><strong id="alerts">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">EVENT GENERATOR</p><h2>Simulate a login event</h2></div></div>
+      <form id="event-form">
+        <label>Username<input name="username" value="demo-user" maxlength="80" required></label>
+        <label>IP address<input name="ip_address" value="198.51.100.23" required></label>
+        <label>Outcome<select name="outcome"><option value="failed">Failed login</option><option value="success">Successful login</option></select></label>
+        <button type="submit">Record event</button>
+      </form>
+      <p class="hint">No passwords are collected. Use only simulated events or systems you are authorized to test.</p>
+      <div id="message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">AUTHENTICATION HISTORY</p><h2>Recent events</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>User</th><th>IP address</th><th>Outcome</th></tr></thead><tbody id="events"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">DETECTION ENGINE</p><h2>Security alerts</h2></div><span class="pill warning">Rule: 5 failures / 10 min</span></div>
+      <div id="alert-list" class="alert-list"><p class="muted">No alerts yet.</p></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

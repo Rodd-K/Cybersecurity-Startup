@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThreatIntel | IP Investigation</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">T</span><strong>ThreatIntel</strong><span class="muted">/ IP investigation</span></div><span class="status">LOCAL DEMO</span></header>
+<main>
+  <p class="eyebrow">THREAT INTELLIGENCE</p><h1>IP reputation lookup</h1>
+  <p class="muted lead">Investigate an IP against a local demonstration reputation list.</p>
+  <section class="panel">
+    <h2>New investigation</h2>
+    <form id="lookup-form"><label for="ip">IP address</label><div class="input-row"><input id="ip" value="198.51.100.23" required><button>Investigate IP</button></div></form>
+    <p class="note">Demo data only. A low score means no match in this small list, not that an address is safe.</p>
+    <div id="result" aria-live="polite"></div>
+  </section>
+  <section class="panel"><div class="heading"><h2>Recent investigations</h2><button class="secondary" onclick="loadHistory()">Refresh</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>IP address</th><th>Risk</th><th>Score</th></tr></thead><tbody id="history"></tbody></table></div>
+  </section>
+</main><script src="/static/app.js"></script>
+</body></html>

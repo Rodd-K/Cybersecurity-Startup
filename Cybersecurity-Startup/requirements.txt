@@ -1,0 +1,10 @@
+# Web framework that builds the APIs (and the /docs pages)
+fastapi>=0.115,<1.0
+# The server that runs the FastAPI apps
+uvicorn[standard]>=0.30,<1.0
+# HTML templates for the dashboards
+jinja2>=3.1,<4.0
+# Lets one service CALL another service's API
+requests>=2.32,<3.0
+# Needed by FastAPI for form data
+python-multipart>=0.0.9
